@@ -187,10 +187,13 @@ export function walletFromEnv(options?: {
     : base;
 
   // ── RPC URL ─────────────────────────────────────────────────────────────
+  // Use the canonical registry key, not viem's display name ("Arbitrum One",
+  // "Base Sepolia", "OP Mainnet"), which has no DEFAULT_RPC entry.
+  const chainKey = CHAIN_KEY_BY_ID[chain.id] ?? 'base';
   const rpcUrl =
     options?.rpcUrl ??
     process.env.RPC_URL ??
-    DEFAULT_RPC[chain.name.toLowerCase()] ??
+    DEFAULT_RPC[chainKey] ??
     DEFAULT_RPC['base'];
 
   // ── Build viem walletClient ──────────────────────────────────────────────
@@ -204,7 +207,7 @@ export function walletFromEnv(options?: {
   // ── Delegate to core createWallet ────────────────────────────────────────
   return createWallet({
     accountAddress: walletAddress as Address,
-    chain: (CHAIN_KEY_BY_ID[chain.id] ?? 'base') as any,
+    chain: chainKey as any,
     rpcUrl,
     walletClient,
   });
