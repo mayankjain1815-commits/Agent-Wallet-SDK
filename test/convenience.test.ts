@@ -27,4 +27,14 @@ describe('walletFromEnv chain resolution', () => {
 
     expect(wallet.chain.id).toBe(expectedChainId);
   });
+
+  it.each([
+    ['Base Sepolia', 84532],
+    ['Arbitrum One', 42161],
+    ['OP Mainnet', 10],
+  ])('resolves viem display name "%s"', (chainName, expectedChainId) => {
+    const wallet = walletFromEnv({ chain: chainName });
+
+    expect(wallet.chain.id).toBe(expectedChainId);
+  });
 });
