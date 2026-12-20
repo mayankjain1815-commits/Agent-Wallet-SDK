@@ -102,7 +102,14 @@ function resolveChain(nameOrId: string | number): any {
     return found ?? base;
   }
   const key = nameOrId.toLowerCase().trim();
-  return CHAIN_MAP[key] ?? base;
+  const byAlias = CHAIN_MAP[key];
+  if (byAlias) return byAlias;
+
+  // Also accept viem display names like "Base Sepolia", "Arbitrum One", "OP Mainnet".
+  const byDisplayName = Object.values(CHAIN_MAP).find(
+    (c) => c.name.toLowerCase() === key
+  );
+  return byDisplayName ?? base;
 }
 
 // ─── USDC scaling ──────────────────────────────────────────────────────────
